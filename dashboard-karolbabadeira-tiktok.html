@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Karol Babadeira · TikTok · Keepads</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#00CA9E;--green-d:#00a884;--green-soft:#e6faf5;--ink:#0D0D0D;--txt:#0D0D0D;--mute:#6b7280;--line:#e8ebef;--bg:#ffffff;--panel:#ffffff;--panel2:#f7f9fb;--red:#ef5b4c;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Poppins',system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:34px 26px 60px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.logo{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.5px}.logo b{color:var(--green)}
+.logo .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-left:1px}
+.tagline{font-size:10px;color:var(--mute);letter-spacing:2px;text-transform:uppercase;border-left:1px solid var(--line);padding-left:12px}
+.head h1{font-size:25px;font-weight:700;letter-spacing:-.5px}.head h1 b{color:var(--green-d)}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--green-d);text-transform:uppercase;font-weight:700;margin-bottom:7px}
+.sub{color:var(--mute);font-size:13px;margin-top:5px}
+.tag{font-size:11px;color:var(--green-d);border:1.5px solid var(--green);padding:6px 14px;border-radius:20px;background:var(--green-soft);font-weight:600}
+.tabs{display:flex;gap:8px;margin-bottom:26px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{background:none;border:none;color:var(--mute);font-size:13px;font-weight:600;padding:12px 20px;cursor:pointer;border-bottom:3px solid transparent;transition:.15s;font-family:inherit}
+.tab:hover{color:var(--ink)}.tab.active{color:var(--ink);border-bottom-color:var(--green)}
+.view{display:none}.view.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(13,13,13,.04)}
+.kpi .lbl{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:1.2px;font-weight:600}
+.kpi .val{font-size:26px;font-weight:800;margin-top:8px;letter-spacing:-.5px;color:var(--ink)}
+.kpi .val.green{color:var(--green-d)}.kpi .meta{font-size:11px;color:var(--mute);margin-top:5px}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 1px 3px rgba(13,13,13,.04)}
+.card h3{font-size:13px;text-transform:uppercase;letter-spacing:1.4px;color:var(--ink);margin-bottom:4px;font-weight:700}
+.card .h-sub{font-size:11px;color:var(--mute);margin-bottom:18px}
+.chart-box{position:relative;height:280px}.chart-sm{position:relative;height:240px}
+.insight{background:var(--green-soft);border:1px solid var(--green);border-radius:16px;padding:22px 24px;margin-top:18px}
+.insight h3{font-size:12px;letter-spacing:2px;color:var(--green-d);text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.insight p{font-size:14px;line-height:1.65;color:#1a3d35}.insight b{color:var(--green-d)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--mute);font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:1px;padding:10px 8px;border-bottom:2px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);color:#374151}
+tr:hover td{background:var(--green-soft)}
+.pill{font-size:10px;padding:3px 9px;border-radius:12px;font-weight:600;white-space:nowrap}
+.p-dica{background:var(--green-soft);color:var(--green-d)}.p-hum{background:#fff4d6;color:#b8860b}
+.p-copa{background:#fdeae7;color:var(--red)}.p-via{background:#e7eefd;color:#3a5bd0}
+.num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+.foot{text-align:center;color:var(--mute);font-size:11px;margin-top:34px;letter-spacing:.5px}.foot b{color:var(--green-d)}
+a.lk{color:var(--green-d);text-decoration:none;font-size:11px;font-weight:600}a.lk:hover{text-decoration:underline}
+.t10{display:flex;flex-direction:column;gap:12px}
+.post{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:.15s}
+.post:hover{border-color:var(--green)}
+.rank{font-size:22px;font-weight:800;color:var(--green-d);text-align:center;font-variant-numeric:tabular-nums}
+.post .body .top{display:flex;gap:8px;align-items:center;margin-bottom:5px;flex-wrap:wrap}
+.post .txt{font-size:12.5px;color:#374151;line-height:1.4}
+.post .met{text-align:right;min-width:110px}
+.post .met .big{font-size:20px;font-weight:800;color:var(--green-d);font-variant-numeric:tabular-nums}
+.post .met .lbl{font-size:10px;color:var(--mute);text-transform:uppercase}.post .met .sm{font-size:10px;color:var(--mute);margin-top:3px}
+.themebar{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.tb-row{display:grid;grid-template-columns:190px 1fr 92px;gap:12px;align-items:center;font-size:12px}
+.tb-track{height:26px;background:var(--panel2);border-radius:6px;overflow:hidden;position:relative}
+.tb-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--green-d));border-radius:6px}
+.tb-fill.warn{background:linear-gradient(90deg,#f6a99f,var(--red))}
+.tb-val{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);text-align:right}
+.tb-name{font-weight:600;color:var(--ink)}.tb-name span{display:block;font-size:10px;color:var(--mute);font-weight:500}
+.conc{background:var(--ink);border-radius:14px;padding:22px 24px;margin-top:16px}
+.conc .lbl{font-size:11px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px}
+.conc p{font-size:13px;line-height:1.65;color:#e8ebef;margin-bottom:10px}.conc p:last-child{margin-bottom:0}.conc b{color:var(--green)}
+.action{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:6px}
+.act{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;padding:16px}
+.act .d{font-size:11px;color:var(--green-d);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.act .h{font-size:14px;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.act .p{font-size:12px;color:#374151;line-height:1.55}.act .p b{color:var(--green-d)}
+.act .leg{font-size:11.5px;color:var(--mute);line-height:1.5;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.tbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.seg-filter{display:flex;gap:6px;background:var(--panel2);padding:4px;border-radius:10px;flex-wrap:wrap}
+.chip{background:none;border:none;font-family:inherit;font-size:12px;font-weight:600;color:var(--mute);padding:7px 14px;border-radius:7px;cursor:pointer;transition:.15s}
+.chip:hover{color:var(--ink)}.chip.active{background:var(--green);color:#fff}
+.search{flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-family:inherit;font-size:13px;color:var(--ink);outline:none}
+.search:focus{border-color:var(--green)}
+.count{font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}
+.tscroll{overflow-x:auto;max-height:640px;overflow-y:auto;border:1px solid var(--line);border-radius:12px}
+.mtable{font-size:12px}
+.mtable thead th{position:sticky;top:0;background:#fff;z-index:2;cursor:pointer;user-select:none;white-space:nowrap;padding:12px 10px}
+.mtable thead th.r{text-align:right}.mtable thead th.sorted::after{content:" ↓";color:var(--green-d)}
+.mtable thead th.sorted.asc::after{content:" ↑"}.mtable td{padding:9px 10px;white-space:nowrap}
+.mtable td.desc{white-space:normal;max-width:340px;color:#374151}
+.note{background:#fffaf0;border:1px solid #f0d089;border-radius:12px;padding:14px 18px;font-size:12.5px;color:#7a5c15;line-height:1.55;margin-bottom:18px}
+.note b{color:#7a5c15}
+.gbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:20px}
+.gbar .gl{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);margin-right:2px}
+.gchips{display:flex;gap:6px;flex-wrap:wrap}
+.gchip{background:#fff;border:1px solid var(--line);font-family:inherit;font-size:12px;font-weight:600;color:var(--mute);padding:7px 13px;border-radius:8px;cursor:pointer;transition:.15s}
+.gchip:hover{color:var(--ink);border-color:var(--green)}.gchip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.gsep{width:1px;height:26px;background:var(--line)}
+.dinp{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-family:inherit;font-size:12px;color:var(--ink);outline:none;background:#fff}
+.dinp:focus{border-color:var(--green)}.dsep{font-size:11px;color:var(--mute);font-weight:600}
+.gclear{background:none;border:none;color:var(--red);font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;padding:6px 4px}
+.gclear:hover{text-decoration:underline}
+.grec{font-size:11px;color:var(--green-d);font-weight:700;margin-left:auto;white-space:nowrap}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.head h1{font-size:20px}.post{grid-template-columns:32px 1fr}.post .met{grid-column:2;text-align:left}.tb-row{grid-template-columns:120px 1fr 70px}}
+</style></head>
+<body><div class="wrap">
+<div class="head"><div>
+<div class="brand"><span class="logo">keep<b>ads</b><span class="dot"></span></span><span class="tagline">Análise de Conteúdo</span></div>
+<div class="eyebrow">Relatório de Performance Orgânica</div>
+<h1>Karol <b>Babadeira</b> · TikTok</h1>
+<div class="sub">@karolbabadeira · 04/03/2022 a 18/07/2026 · 19 vídeos no export</div>
+</div></div>
+
+<div class="tabs">
+<button class="tab active" data-v="exec">Executivo</button>
+<button class="tab" data-v="temas">Temas · O que replicar</button>
+<button class="tab" data-v="segui">Seguidores</button>
+<button class="tab" data-v="videos">Vídeos</button>
+</div>
+
+<div class="gbar">
+<span class="gl">Período</span>
+<div class="gchips" id="gchips"></div>
+<span class="gsep"></span>
+<span class="dsep">de</span><input type="date" class="dinp" id="dfrom" min="2022-03-04" max="2026-07-18">
+<span class="dsep">até</span><input type="date" class="dinp" id="dto" min="2022-03-04" max="2026-07-18">
+<button class="gclear" id="gclear">limpar</button>
+<span class="grec" id="grec"></span>
+</div>
+
+<!-- EXECUTIVO -->
+<div class="view active" id="exec">
+<div class="note">Este export é do <b>TikTok</b> (não do Instagram) e traz apenas <b>views, curtidas, comentários e compartilhamentos</b>. Não há alcance, seguidores nem tipo de post, então a taxa de seguidor e a atribuição de crescimento do dashboard-padrão de Instagram não se aplicam aqui. A base de engajamento usada é <b>views</b>.</div>
+<div class="kpis">
+<div class="kpi"><div class="lbl">Views totais</div><div class="val green" id="k_views">17.3M</div><div class="meta"><span id="k_n">19</span> vídeos no recorte</div></div>
+<div class="kpi"><div class="lbl">Curtidas</div><div class="val" id="k_curt">1.7M</div></div>
+<div class="kpi"><div class="lbl">Comentários</div><div class="val" id="k_com">15K</div></div>
+<div class="kpi"><div class="lbl">Compartilhamentos</div><div class="val" id="k_sh">41K</div></div>
+<div class="kpi"><div class="lbl">Taxa de engajamento</div><div class="val green" id="k_eng">10.4%</div><div class="meta">interações ÷ views</div></div>
+<div class="kpi"><div class="lbl">Views médias / vídeo</div><div class="val" id="k_vmed">913K</div></div>
+</div>
+<div class="grid">
+<div class="card"><h3>Views por mês</h3><div class="h-sub">Os dois picos são de 2022 e 2025. Toda a barra de 2026 é a produção recente.</div><div class="chart-box"><canvas id="cMes"></canvas></div></div>
+<div class="card"><h3>Vídeos por mês</h3><div class="h-sub">Volume de publicação no período</div><div class="chart-sm"><canvas id="cVol"></canvas></div></div>
+</div>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="card"><h3>Views médias por tema</h3><div class="h-sub">O que a média de cada linha de conteúdo entrega</div><div class="chart-sm"><canvas id="cTema"></canvas></div></div>
+<div class="card"><h3>Top 5 vídeos</h3><div class="h-sub">Por views</div><div class="t10" id="top5"></div></div>
+</div>
+<div class="insight"><h3>Leitura estratégica</h3><p>O conjunto reúne <b>19 vídeos</b> do TikTok da Karol (dois exports mesclados). Os dois maiores carregam quase todo o alcance e são o <b>teto histórico</b>: <b>&quot;Como saber se o Absolut é Original…&quot;</b> (7M views, utilidade / dica, de 2022) e <b>&quot;Dormir? Não! Hibernar com estilo 😌…&quot;</b> (6.2M views, humor de situação, de 2025). Toda a produção de <b>2026</b> (16 vídeos) ficou travada com média de <b>174K views</b> por vídeo, e <b>7 desses 16</b> (44%) são <b>Copa / Meme editado</b>, o formato de <b>menor mediana</b> (24K views). É a leitura dos documentos confirmada pelo dado: a alavanca não é postar mais meme editado, é voltar para <b>utilidade + vivência real</b>, que é onde o perfil já bateu milhões (frango 44M, receita 27M, quadro do CPF).</p></div>
+</div>
+
+<!-- TEMAS -->
+<div class="view" id="temas">
+<div class="card"><h3>Ranking de temas por média de views</h3><div class="h-sub">Barra = média de views por vídeo do tema. No subtítulo: nº de vídeos, mediana e <b>compart %</b> (shares ÷ views), o proxy de captação de seguidor enquanto não há o dado real.</div>
+<div class="themebar" id="temabar"></div></div>
+<div class="conc"><div class="lbl">O que os documentos + o dado dizem juntos</div>
+<p>Os relatórios do projeto (02 e 03) apontam que o que trava a Karol hoje é o <b>excesso de meme editado e dublagem</b> com estética segura demais, e que o teto dela vem de <b>utilidade + vivência real</b> (frango 44M, receita 27M, quadro do CPF). O export do TikTok <b>confirma isso com número</b>: 44% da produção de 2026 é Copa / Meme editado, justamente o tema de <b>menor mediana</b>, enquanto os dois vídeos que passaram de 6M são <b>utilidade (Absolut)</b> e <b>humor de situação vivido (anestesia)</b>.</p>
+<p>A modelagem da Mari não é postar mais meme de Copa. É pegar a <b>engenharia de retenção dela</b> (saga, abordagem real, hook POV) e injetar no DNA da Karol: <b>supermercado, economia, Ásia, beleza</b>. Menos dublagem sozinha no quarto de hotel, mais missão vivida com começo, meio e fim.</p></div>
+
+<h3 style="font-size:13px;text-transform:uppercase;letter-spacing:1.4px;margin:26px 0 4px;font-weight:700">Próximos criativos para furar a bolha</h3>
+<div class="sub" style="margin-bottom:14px">Cada um com hook (texto na tela) e legenda convocatória, ancorados nos formatos que já são teto da Karol</div>
+<div class="action">
+<div class="act"><div class="d">Saga · Utilidade</div><div class="h">Kaory no mercado gringo</div><div class="p">Missão real: montar um jantar por 20 dólares num supermercado que ela não sabe ler. Traz o &quot;humor de situação&quot; da Mari pro nicho de economia que é o core dela.</div><div class="leg">Hook: &quot;Desafio: jantar completo com 20 dólares num mercado que eu não sei ler.&quot;<br>Legenda: &quot;Achei essa melancia quadrada por 100 dólares. Compro ou deixo? Me ajudem a decidir, Kabritas 👇&quot;</div></div>
+<div class="act"><div class="d">Vivência · Identificação</div><div class="h">POV da empreendedora exausta</div><div class="p">O vídeo de &quot;atendimento ao público&quot; (415K) já provou que humor de situação vivido performa. Levar pro dia a dia de CEO + social media + modelo.</div><div class="leg">Hook: &quot;pov: você é a CEO, a modelo, a social media e a que chora no banho de cansaço.&quot;<br>Legenda: &quot;Quem mais do Clube das Kabritas tá só o pó da rabiola hoje? 🤡&quot;</div></div>
+<div class="act warn"><div class="d">Cortar · Baixo retorno</div><div class="h">Menos dublagem de Copa solta</div><div class="p">Os memes de Argentina sem contexto próprio (17K, 11K, 23K) estão puxando a média pra baixo. Se usar Copa, tem que ser <b>ela na rua</b> abordando torcedor, não dublagem posada.</div><div class="leg">Regra: todo tema quente vira <b>saga vivida</b>, não meme editado avulso.</div></div>
+</div>
+</div>
+
+<!-- SEGUIDORES -->
+<div class="view" id="segui">
+<div class="note">Dados reais de <b>seguidores</b> do TikTok Studio, janela de <b>21/06 a 18/07</b> (o TikTok limita o histórico a ~28 dias). Esta aba não responde ao filtro de período acima; ela tem a própria janela.</div>
+<div class="kpis">
+<div class="kpi"><div class="lbl">Seguidores hoje</div><div class="val green" id="s_atual"></div><div class="meta">total no fim da janela</div></div>
+<div class="kpi"><div class="lbl">Ganho no período</div><div class="val" id="s_ganho"></div><div class="meta" id="s_dias"></div></div>
+<div class="kpi"><div class="lbl">Ganho médio / dia</div><div class="val" id="s_media"></div></div>
+<div class="kpi"><div class="lbl">Melhor dia</div><div class="val green" id="s_best"></div><div class="meta" id="s_bestd"></div></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>Ganho diário de seguidor x vídeo postado</h3><div class="h-sub">Barras = seguidores ganhos no dia. Barra escura = dia com vídeo. A linha é o total acumulado.</div><div class="chart-box"><canvas id="cFoll"></canvas></div></div>
+<div class="insight"><h3>Leitura real do crescimento</h3><p>Nos <b>28 dias</b> (21/06 a 18/07) a base subiu <b>+6.962</b> seguidores. fechando em <b>336.283</b>. Mas o crescimento é <b>concentrado</b>: o melhor dia foi <b>13/07</b> com <b>+2.120</b> (cerca de <b>8x a média</b> de 258/dia). o dia em que saiu <b>&quot;Só assim pra eliminar a Argentina. 🇦🇷🤣  #mem&quot;</b> (1.1M views). Os <b>3 melhores dias</b> somam <b>58%</b> de todo o ganho do mês. A leitura real corrige o proxy: o que converte seguidor é <b>escala</b>. não volume. Um único vídeo de 1M+ trouxe 2.120 seguidores; os memes pequenos de 10K a 25K views caíram em dias de ganho perto da média. O plano não é postar mais meme. é mirar os poucos formatos capazes de <b>estourar 1M+</b>. e o teto dela nesses (utilidade + vivência) é 6M+.</p></div>
+<div class="card" style="margin-top:18px"><h3>Atribuição · o que puxou base</h3><div class="h-sub">Dias com vídeo publicado, do maior ganho para o menor</div>
+<div class="tscroll" style="max-height:none"><table><thead><tr><th>Dia</th><th class="r">Ganho</th><th>Vídeo(s) do dia</th><th class="r">Views</th></tr></thead><tbody id="attrBody"></tbody></table></div></div>
+<div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:18px">
+<div class="card"><h3>Gênero</h3><div class="h-sub">Distribuição da base</div><div id="gGender" class="themebar"></div></div>
+<div class="card"><h3>Territórios</h3><div class="h-sub">Onde estão os seguidores</div><div id="gTerr" class="themebar"></div></div>
+<div class="card"><h3>Melhor horário de postar</h3><div class="h-sub">Seguidores ativos por hora (média)</div><div class="chart-sm"><canvas id="cHours"></canvas></div><div id="peakTxt" class="sub" style="margin-top:10px"></div></div>
+</div>
+</div>
+
+<!-- VIDEOS -->
+<div class="view" id="videos">
+<div class="tbar">
+<div class="seg-filter" id="segFilter"></div>
+<input class="search" id="busca" placeholder="Buscar por título ou hashtag...">
+<span class="count" id="cnt"></span>
+</div>
+<div class="tscroll"><table class="mtable"><thead><tr>
+<th data-s="titulo">Vídeo</th><th data-s="tema">Tema</th><th data-s="data">Data</th>
+<th data-s="views" class="r sorted">Views</th><th data-s="curtidas" class="r">Curtidas</th>
+<th data-s="coment" class="r">Coment.</th><th data-s="shares" class="r">Compart.</th>
+<th data-s="eng" class="r">Eng.%</th><th data-s="shr" class="r">Compart.%</th><th>Link</th>
+</tr></thead><tbody id="tbody"></tbody></table></div>
+</div>
+
+<div class="foot">Gerado por <b>Keepads</b> · Dados de export do TikTok · @karolbabadeira</div>
+</div>
+
+<script>
+const D = {"meta": {"cliente": "Karol Babadeira", "handle": "@karolbabadeira", "rede": "TikTok", "n": 19, "periodo": "", "dmin": "2022-03-04", "dmax": "2026-07-18"}, "totals": {"views": 17339608, "curtidas": 1747749, "coment": 15319, "shares": 41110, "inter": 1804178, "eng": 10.4, "views_med": 912611}, "meses": [{"lbl": "mar/22", "views": 6965404, "n": 1, "inter": 959350}, {"lbl": "abr/25", "views": 1433552, "n": 1, "inter": 146331}, {"lbl": "nov/25", "views": 6155525, "n": 1, "inter": 396915}, {"lbl": "abr/26", "views": 92931, "n": 1, "inter": 888}, {"lbl": "jun/26", "views": 899312, "n": 7, "inter": 95040}, {"lbl": "jul/26", "views": 1792884, "n": 8, "inter": 205654}], "temas": [{"tema": "Utilidade / Dica", "views": 6965404, "n": 1, "inter": 959350, "media": 6965404, "mediana": 6965404, "eng": 13.77}, {"tema": "Humor de situação", "views": 6710572, "n": 6, "inter": 476974, "media": 1118429, "mediana": 92931, "eng": 7.11}, {"tema": "Viagem / Ásia / Beleza", "views": 2066908, "n": 5, "inter": 224916, "media": 413382, "mediana": 38023, "eng": 10.88}, {"tema": "Copa / Meme editado", "views": 1596724, "n": 7, "inter": 142938, "media": 228103, "mediana": 23684, "eng": 8.95}], "rows": [{"titulo": "Como saber se o Absolut é Original 😱✅#dicas #vodka #absolut #vodkaabsolut #falsificado #original", "link": "https://www.tiktok.com/@karolbabadeira/video/7071321904711240965", "data": "2022-03-04", "ym": "2022-03", "mes_lbl": "mar/22", "ano": 2022, "tema": "Utilidade / Dica", "views": 6965404, "curtidas": 945445, "coment": 2158, "shares": 11747, "inter": 959350, "eng": 13.77, "shr": 0.17}, {"titulo": "Dormir? Não! Hibernar com estilo 😌🧘‍♀️✨ #anestesia #congelamentodeovulos #hospital #meme #fyp", "link": "https://www.tiktok.com/@karolbabadeira/video/7570005737993243912", "data": "2025-11-07", "ym": "2025-11", "mes_lbl": "nov/25", "ano": 2025, "tema": "Humor de situação", "views": 6155525, "curtidas": 385151, "coment": 4763, "shares": 7001, "inter": 396915, "eng": 6.45, "shr": 0.11}, {"titulo": "Absorvente Japonês 🇯🇵😱  #Japan #Japao #Absorvente #Curiosidade #curiosidades #viagem", "link": "https://www.tiktok.com/@karolbabadeira/video/7496890194310892806", "data": "2025-04-24", "ym": "2025-04", "mes_lbl": "abr/25", "ano": 2025, "tema": "Viagem / Ásia / Beleza", "views": 1433552, "curtidas": 132347, "coment": 2784, "shares": 11200, "inter": 146331, "eng": 10.21, "shr": 0.78}, {"titulo": "Só assim pra eliminar a Argentina. 🇦🇷🤣  #meme #viral #copadomundo", "link": "https://www.tiktok.com/@karolbabadeira/video/7662111659820846343", "data": "2026-07-13", "ym": "2026-07", "mes_lbl": "jul/26", "ano": 2026, "tema": "Copa / Meme editado", "views": 1069719, "curtidas": 90008, "coment": 3789, "shares": 3985, "inter": 97782, "eng": 9.14, "shr": 0.37}, {"titulo": "Gastei rs  #fy #chanel #japan", "link": "https://www.tiktok.com/@karolbabadeira/video/7652065450506980628", "data": "2026-06-16", "ym": "2026-06", "mes_lbl": "jun/26", "ano": 2026, "tema": "Viagem / Ásia / Beleza", "views": 573247, "curtidas": 70598, "coment": 569, "shares": 882, "inter": 72049, "eng": 12.57, "shr": 0.15}, {"titulo": "Só quem trabalha ou já trabalhou com atendimento ao público sabe como é… #meme #viral #fy", "link": "https://www.tiktok.com/@karolbabadeira/video/7663921518925237511", "data": "2026-07-18", "ym": "2026-07", "mes_lbl": "jul/26", "ano": 2026, "tema": "Humor de situação", "views": 417768, "curtidas": 72731, "coment": 761, "shares": 2056, "inter": 75548, "eng": 18.08, "shr": 0.49}, {"titulo": "Vai ser difícil 🤭❤️⚽️ #meme #fy #viral", "link": "https://www.tiktok.com/@karolbabadeira/video/7656624791306145045", "data": "2026-06-29", "ym": "2026-06", "mes_lbl": "jun/26", "ano": 2026, "tema": "Copa / Meme editado", "views": 249879, "curtidas": 15016, "coment": 142, "shares": 349, "inter": 15507, "eng": 6.21, "shr": 0.14}, {"titulo": "Assim fica fácil! 🙄😒 #meme #viral #argentina", "link": "https://www.tiktok.com/@karolbabadeira/video/7662408692653935890", "data": "2026-07-14", "ym": "2026-07", "mes_lbl": "jul/26", "ano": 2026, "tema": "Copa / Meme editado", "views": 213370, "curtidas": 21729, "coment": 74, "shares": 3295, "inter": 25098, "eng": 11.76, "shr": 1.54}, {"titulo": "Quem nunca, né? Kkk que atire a primeira pedra 🤭✨💖 #fyp #foryou #paravoce #viral #tiktokbrasil", "link": "https://www.tiktok.com/@karolbabadeira/video/7633559806007151893", "data": "2026-04-27", "ym": "2026-04", "mes_lbl": "abr/26", "ano": 2026, "tema": "Humor de situação", "views": 92931, "curtidas": 798, "coment": 58, "shares": 32, "inter": 888, "eng": 0.96, "shr": 0.03}, {"titulo": "Bora provar comigo 🍦🇯🇵✨ #sorvetejapones #japao #fyp #vaiprofycaramba", "link": "https://www.tiktok.com/@karolbabadeira/video/7647872981095501077", "data": "2026-06-05", "ym": "2026-06", "mes_lbl": "jun/26", "ano": 2026, "tema": "Viagem / Ásia / Beleza", "views": 38023, "curtidas": 4657, "coment": 30, "shares": 78, "inter": 4765, "eng": 12.53, "shr": 0.21}, {"titulo": "Se dependesse desse segurança… 🤣 #viral #trend #meme", "link": "https://www.tiktok.com/@karolbabadeira/video/7663543142838193416", "data": "2026-07-17", "ym": "2026-07", "mes_lbl": "jul/26", "ano": 2026, "tema": "Humor de situação", "views": 25671, "curtidas": 2321, "coment": 71, "shares": 64, "inter": 2456, "eng": 9.57, "shr": 0.25}, {"titulo": "Argentina jamaaaiss 🤣 #meme #viral #copadomundo", "link": "https://www.tiktok.com/@karolbabadeira/video/7662494787693464839", "data": "2026-07-14", "ym": "2026-07", "mes_lbl": "jul/26", "ano": 2026, "tema": "Copa / Meme editado", "views": 23684, "curtidas": 2215, "coment": 19, "shares": 291, "inter": 2525, "eng": 10.66, "shr": 1.23}, {"titulo": "Dizem que os argentinos não são racistas… então por que tantos casos de racismo envolvendo torcedores argentinos continuam acontecendo? 🤨🇦🇷 #argentina #copadomundo #viral", "link": "https://www.tiktok.com/@karolbabadeira/video/7662547461981949191", "data": "2026-07-15", "ym": "2026-07", "mes_lbl": "jul/26", "ano": 2026, "tema": "Copa / Meme editado", "views": 17648, "curtidas": 911, "coment": 24, "shares": 66, "inter": 1001, "eng": 5.67, "shr": 0.37}, {"titulo": "Aquela pessoa que não sabe comer de garfo e faca 🤣 #meme #viral #humor", "link": "https://www.tiktok.com/@karolbabadeira/video/7663262002243996935", "data": "2026-07-16", "ym": "2026-07", "mes_lbl": "jul/26", "ano": 2026, "tema": "Humor de situação", "views": 13431, "curtidas": 837, "coment": 33, "shares": 29, "inter": 899, "eng": 6.69, "shr": 0.22}, {"titulo": "Estou em Tokyo #tokyo #TikTokGO公式表彰プログラム #japao #fyp", "link": "https://www.tiktok.com/@karolbabadeira/video/7646638033562832148", "data": "2026-06-02", "ym": "2026-06", "mes_lbl": "jun/26", "ano": 2026, "tema": "Viagem / Ásia / Beleza", "views": 12759, "curtidas": 1119, "coment": 9, "shares": 6, "inter": 1134, "eng": 8.89, "shr": 0.05}, {"titulo": "Passei raiva mas passou 😂⚽️🏆  #copa #copadomundo #futebol", "link": "https://www.tiktok.com/@karolbabadeira/video/7659967371020422420", "data": "2026-07-08", "ym": "2026-07", "mes_lbl": "jul/26", "ano": 2026, "tema": "Copa / Meme editado", "views": 11593, "curtidas": 338, "coment": 6, "shares": 1, "inter": 345, "eng": 2.98, "shr": 0.01}, {"titulo": "Né 😪 #japan #copadomundo", "link": "https://www.tiktok.com/@karolbabadeira/video/7654193281168936213", "data": "2026-06-22", "ym": "2026-06", "mes_lbl": "jun/26", "ano": 2026, "tema": "Copa / Meme editado", "views": 10831, "curtidas": 655, "coment": 16, "shares": 9, "inter": 680, "eng": 6.28, "shr": 0.08}, {"titulo": "Mc no Japão ❤️💅🇯🇵", "link": "https://www.tiktok.com/@karolbabadeira/video/7649652106521103636", "data": "2026-06-10", "ym": "2026-06", "mes_lbl": "jun/26", "ano": 2026, "tema": "Viagem / Ásia / Beleza", "views": 9327, "curtidas": 625, "coment": 6, "shares": 6, "inter": 637, "eng": 6.83, "shr": 0.06}, {"titulo": "Babadeira ensina 💅🏻🇯🇵🇧🇷 #meme #viral #fyp #vaiprofycaramba", "link": "https://www.tiktok.com/@karolbabadeira/video/7646836414956473620", "data": "2026-06-02", "ym": "2026-06", "mes_lbl": "jun/26", "ano": 2026, "tema": "Humor de situação", "views": 5246, "curtidas": 248, "coment": 7, "shares": 13, "inter": 268, "eng": 5.11, "shr": 0.25}], "rec2026": {"n": 16, "views": 2785127, "med": 174070, "dom_tema": "Copa / Meme editado", "dom_qtd": 7, "pct": 44}, "follow": {"hist": [{"lbl": "21/06", "iso": "2026-06-21", "gain": 195, "total": 329321, "vids": []}, {"lbl": "22/06", "iso": "2026-06-22", "gain": 167, "total": 329516, "vids": [{"views": 10831, "titulo": "Né 😪 #japan #copadomundo", "tema": "Copa / Meme editado", "link": "https://www.tiktok.com/@karolbabadeira/video/7654193281168936213"}]}, {"lbl": "23/06", "iso": "2026-06-23", "gain": 146, "total": 329683, "vids": []}, {"lbl": "24/06", "iso": "2026-06-24", "gain": 74, "total": 329829, "vids": []}, {"lbl": "25/06", "iso": "2026-06-25", "gain": 79, "total": 329903, "vids": []}, {"lbl": "26/06", "iso": "2026-06-26", "gain": 73, "total": 329982, "vids": []}, {"lbl": "27/06", "iso": "2026-06-27", "gain": 87, "total": 330055, "vids": []}, {"lbl": "28/06", "iso": "2026-06-28", "gain": 241, "total": 330142, "vids": []}, {"lbl": "29/06", "iso": "2026-06-29", "gain": 168, "total": 330383, "vids": [{"views": 249879, "titulo": "Vai ser difícil 🤭❤️⚽️ #meme #fy #viral", "tema": "Copa / Meme editado", "link": "https://www.tiktok.com/@karolbabadeira/video/7656624791306145045"}]}, {"lbl": "30/06", "iso": "2026-06-30", "gain": 138, "total": 330551, "vids": []}, {"lbl": "01/07", "iso": "2026-07-01", "gain": 81, "total": 330689, "vids": []}, {"lbl": "02/07", "iso": "2026-07-02", "gain": 51, "total": 330770, "vids": []}, {"lbl": "03/07", "iso": "2026-07-03", "gain": 72, "total": 330821, "vids": []}, {"lbl": "04/07", "iso": "2026-07-04", "gain": 75, "total": 330893, "vids": []}, {"lbl": "05/07", "iso": "2026-07-05", "gain": 56, "total": 330968, "vids": []}, {"lbl": "06/07", "iso": "2026-07-06", "gain": 66, "total": 331024, "vids": []}, {"lbl": "07/07", "iso": "2026-07-07", "gain": 65, "total": 331090, "vids": []}, {"lbl": "08/07", "iso": "2026-07-08", "gain": 89, "total": 331155, "vids": [{"views": 11593, "titulo": "Passei raiva mas passou 😂⚽️🏆  #copa #copadom", "tema": "Copa / Meme editado", "link": "https://www.tiktok.com/@karolbabadeira/video/7659967371020422420"}]}, {"lbl": "09/07", "iso": "2026-07-09", "gain": 94, "total": 331244, "vids": []}, {"lbl": "10/07", "iso": "2026-07-10", "gain": 62, "total": 331338, "vids": []}, {"lbl": "11/07", "iso": "2026-07-11", "gain": 94, "total": 331400, "vids": []}, {"lbl": "12/07", "iso": "2026-07-12", "gain": 206, "total": 331494, "vids": []}, {"lbl": "13/07", "iso": "2026-07-13", "gain": 2120, "total": 331700, "vids": [{"views": 1069719, "titulo": "Só assim pra eliminar a Argentina. 🇦🇷🤣  #mem", "tema": "Copa / Meme editado", "link": "https://www.tiktok.com/@karolbabadeira/video/7662111659820846343"}]}, {"lbl": "14/07", "iso": "2026-07-14", "gain": 1022, "total": 333820, "vids": [{"views": 213370, "titulo": "Assim fica fácil! 🙄😒 #meme #viral #argentina", "tema": "Copa / Meme editado", "link": "https://www.tiktok.com/@karolbabadeira/video/7662408692653935890"}, {"views": 23684, "titulo": "Argentina jamaaaiss 🤣 #meme #viral #copadomu", "tema": "Copa / Meme editado", "link": "https://www.tiktok.com/@karolbabadeira/video/7662494787693464839"}]}, {"lbl": "15/07", "iso": "2026-07-15", "gain": 896, "total": 334842, "vids": [{"views": 17648, "titulo": "Dizem que os argentinos não são racistas… en", "tema": "Copa / Meme editado", "link": "https://www.tiktok.com/@karolbabadeira/video/7662547461981949191"}]}, {"lbl": "16/07", "iso": "2026-07-16", "gain": 285, "total": 335738, "vids": [{"views": 13431, "titulo": "Aquela pessoa que não sabe comer de garfo e ", "tema": "Humor de situação", "link": "https://www.tiktok.com/@karolbabadeira/video/7663262002243996935"}]}, {"lbl": "17/07", "iso": "2026-07-17", "gain": 260, "total": 336023, "vids": [{"views": 25671, "titulo": "Se dependesse desse segurança… 🤣 #viral #tre", "tema": "Humor de situação", "link": "https://www.tiktok.com/@karolbabadeira/video/7663543142838193416"}]}, {"lbl": "18/07", "iso": "2026-07-18", "gain": 0, "total": 336283, "vids": [{"views": 417768, "titulo": "Só quem trabalha ou já trabalhou com atendim", "tema": "Humor de situação", "link": "https://www.tiktok.com/@karolbabadeira/video/7663921518925237511"}]}], "atual": 336283, "ganho": 6962, "dias": 28, "media": 258, "best": {"lbl": "13/07", "gain": 2120}, "gender": [{"k": "Female", "v": 0.58}, {"k": "Male", "v": 0.42}, {"k": "Other", "v": 0.0}], "terr": [{"k": "BR", "v": 0.822}, {"k": "PT", "v": 0.01}, {"k": "AO", "v": 0.006}, {"k": "MZ", "v": 0.003}, {"k": "US", "v": 0.003}, {"k": "JP", "v": 0.002}, {"k": "AR", "v": 0.001}, {"k": "FR", "v": 0.001}, {"k": "MX", "v": 0.001}, {"k": "PY", "v": 0.001}, {"k": "Others", "v": 0.15}], "hours": [{"h": 0, "v": 32710}, {"h": 1, "v": 20518}, {"h": 2, "v": 12982}, {"h": 3, "v": 9234}, {"h": 4, "v": 7972}, {"h": 5, "v": 9995}, {"h": 6, "v": 16838}, {"h": 7, "v": 29318}, {"h": 8, "v": 32048}, {"h": 9, "v": 36421}, {"h": 10, "v": 40426}, {"h": 11, "v": 44952}, {"h": 12, "v": 51161}, {"h": 13, "v": 51508}, {"h": 14, "v": 47867}, {"h": 15, "v": 46621}, {"h": 16, "v": 46750}, {"h": 17, "v": 49194}, {"h": 18, "v": 53826}, {"h": 19, "v": 55562}, {"h": 20, "v": 56544}, {"h": 21, "v": 48960}, {"h": 22, "v": 46315}, {"h": 23, "v": 38440}], "peak": [20, 19, 18], "jmin": "21/06", "jmax": "18/07"}};
+const fmt=n=>n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':n>=1e3?(n/1e3).toFixed(0)+'K':(''+n);
+const PILL={"Utilidade / Dica": "p-dica", "Humor de situação": "p-hum", "Copa / Meme editado": "p-copa", "Viagem / Ásia / Beleza": "p-via"};
+const GD='#00a884',GREEN='#00CA9E',RED='#ef5b4c',INK='#0D0D0D';
+Chart.defaults.font.family="'Poppins',sans-serif";Chart.defaults.font.size=11;
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');document.getElementById(t.dataset.v).classList.add('active');
+});
+
+// ---------- Filtro global de período ----------
+const state={mes:'',from:'',to:''};
+// chips de mês (ordem cronológica, só meses com vídeo)
+const ymList=[...new Set(D.rows.map(r=>r.ym))].sort();
+const ymLbl={};D.rows.forEach(r=>ymLbl[r.ym]=r.mes_lbl);
+gchips.innerHTML=`<button class="gchip active" data-m="">Todo período</button>`+
+  ymList.map(y=>`<button class="gchip" data-m="${y}">${ymLbl[y]}</button>`).join('');
+gchips.querySelectorAll('.gchip').forEach(c=>c.onclick=()=>{
+  state.mes=c.dataset.m;state.from='';state.to='';dfrom.value='';dto.value='';
+  gchips.querySelectorAll('.gchip').forEach(x=>x.classList.remove('active'));c.classList.add('active');
+  render();
+});
+function onDate(){state.from=dfrom.value;state.to=dto.value;
+  if(state.from||state.to){state.mes='';gchips.querySelectorAll('.gchip').forEach(x=>x.classList.remove('active'));}
+  render();}
+dfrom.onchange=onDate;dto.onchange=onDate;
+gclear.onclick=()=>{state.mes='';state.from='';state.to='';dfrom.value='';dto.value='';
+  gchips.querySelectorAll('.gchip').forEach(x=>x.classList.remove('active'));gchips.querySelector('.gchip').classList.add('active');
+  render();};
+function inPeriod(r){
+  if(state.mes&&r.ym!==state.mes)return false;
+  if(state.from&&r.data<state.from)return false;
+  if(state.to&&r.data>state.to)return false;
+  return true;
+}
+
+// ---------- Gráficos (recriados a cada filtro) ----------
+let chMes,chVol,chTema;
+function drawCharts(rs){
+  const mmap={};rs.forEach(r=>{(mmap[r.ym]=mmap[r.ym]||{lbl:r.mes_lbl,views:0,n:0});mmap[r.ym].views+=r.views;mmap[r.ym].n++;});
+  const ms=Object.keys(mmap).sort().map(k=>mmap[k]);
+  if(chMes)chMes.destroy();
+  chMes=new Chart(cMes,{type:'bar',data:{labels:ms.map(m=>m.lbl),
+    datasets:[{data:ms.map(m=>m.views),backgroundColor:ms.map(m=>m.views>2e6?GD:GREEN),borderRadius:6}]},
+    options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.raw)+' views'}}},
+    scales:{y:{ticks:{callback:v=>fmt(v)},grid:{color:'#eef1f4'}},x:{grid:{display:false}}}}});
+  if(chVol)chVol.destroy();
+  chVol=new Chart(cVol,{type:'bar',data:{labels:ms.map(m=>m.lbl),
+    datasets:[{data:ms.map(m=>m.n),backgroundColor:INK,borderRadius:6}]},
+    options:{plugins:{legend:{display:false}},scales:{y:{ticks:{stepSize:1},grid:{color:'#eef1f4'}},x:{grid:{display:false}}}}});
+  const tmap={};rs.forEach(r=>{(tmap[r.tema]=tmap[r.tema]||{tema:r.tema,views:0,n:0,sh:0,arr:[]});tmap[r.tema].views+=r.views;tmap[r.tema].n++;tmap[r.tema].sh+=r.shares;tmap[r.tema].arr.push(r.views);});
+  const ts=Object.values(tmap).map(t=>({tema:t.tema,n:t.n,media:Math.round(t.views/t.n),
+    shr:t.views?+(t.sh/t.views*100).toFixed(2):0,
+    mediana:t.arr.sort((a,b)=>a-b)[Math.floor(t.arr.length/2)]})).sort((a,b)=>b.media-a.media);
+  if(chTema)chTema.destroy();
+  chTema=new Chart(cTema,{type:'bar',indexAxis:'y',data:{labels:ts.map(t=>t.tema),
+    datasets:[{data:ts.map(t=>t.media),backgroundColor:ts.map(t=>t.tema.includes('Copa')?RED:GREEN),borderRadius:6}]},
+    options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.raw)+' views médias'}}},
+    scales:{x:{ticks:{callback:v=>fmt(v)},grid:{color:'#eef1f4'}},y:{grid:{display:false}}}}});
+  const maxT=Math.max(1,...ts.map(t=>t.media));
+  temabar.innerHTML=ts.map(t=>`<div class="tb-row">
+    <div class="tb-name">${t.tema}<span>${t.n} vídeo${t.n>1?'s':''} · mediana ${fmt(t.mediana)} · compart ${t.shr}%</span></div>
+    <div class="tb-track"><div class="tb-fill ${t.tema.includes('Copa')?'warn':''}" style="width:${Math.max(6,t.media/maxT*100)}%"></div></div>
+    <div class="tb-val">${fmt(t.media)}</div></div>`).join('')||'<div class="sub">Sem vídeos neste período.</div>';
+}
+
+// ---------- Top 5 ----------
+function drawTop5(rs){
+  const top=[...rs].sort((a,b)=>b.views-a.views).slice(0,5);
+  top5.innerHTML=top.map((r,i)=>`<div class="post"><div class="rank">${i+1}</div>
+    <div class="body"><div class="top"><span class="pill ${PILL[r.tema]}">${r.tema}</span><span style="font-size:10px;color:#6b7280">${r.mes_lbl}</span></div>
+    <div class="txt">${r.titulo.slice(0,70)}</div></div>
+    <div class="met"><div class="big">${fmt(r.views)}</div><div class="lbl">views</div><div class="sm">${fmt(r.inter)} interações · ${r.eng}%</div></div></div>`).join('')||'<div class="sub">Sem vídeos neste período.</div>';
+}
+
+// ---------- KPIs ----------
+function drawKpis(rs){
+  const V=rs.reduce((s,r)=>s+r.views,0),L=rs.reduce((s,r)=>s+r.curtidas,0),
+        C=rs.reduce((s,r)=>s+r.coment,0),S=rs.reduce((s,r)=>s+r.shares,0),I=L+C+S;
+  k_views.textContent=fmt(V);k_curt.textContent=fmt(L);k_com.textContent=fmt(C);k_sh.textContent=fmt(S);
+  k_eng.textContent=(V?(I/V*100).toFixed(1):0)+'%';
+  k_vmed.textContent=rs.length?fmt(Math.round(V/rs.length)):'0';
+  k_n.textContent=rs.length;
+}
+
+// ---------- Tabela ----------
+let sortKey='views',sortAsc=false,filtTema='',q='';
+const temasList=[...new Set(D.rows.map(r=>r.tema))];
+segFilter.innerHTML=`<button class="chip active" data-t="">Todos</button>`+temasList.map(t=>`<button class="chip" data-t="${t}">${t}</button>`).join('');
+segFilter.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{segFilter.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');filtTema=c.dataset.t;drawTable();});
+busca.oninput=e=>{q=e.target.value.toLowerCase();drawTable();};
+document.querySelectorAll('.mtable th[data-s]').forEach(th=>th.onclick=()=>{const k=th.dataset.s;if(sortKey===k)sortAsc=!sortAsc;else{sortKey=k;sortAsc=false;}
+  document.querySelectorAll('.mtable th').forEach(x=>x.classList.remove('sorted','asc'));th.classList.add('sorted');if(sortAsc)th.classList.add('asc');drawTable();});
+function drawTable(){
+  let rs=D.rows.filter(r=>inPeriod(r)&&(!filtTema||r.tema===filtTema)&&(!q||r.titulo.toLowerCase().includes(q)));
+  rs.sort((a,b)=>{let x=a[sortKey],y=b[sortKey];if(typeof x==='string')return sortAsc?x.localeCompare(y):y.localeCompare(x);return sortAsc?x-y:y-x;});
+  tbody.innerHTML=rs.map(r=>`<tr>
+    <td class="desc">${r.titulo}</td>
+    <td><span class="pill ${PILL[r.tema]}">${r.tema}</span></td>
+    <td>${r.mes_lbl}</td>
+    <td class="r num">${r.views.toLocaleString('pt-BR')}</td>
+    <td class="r">${r.curtidas.toLocaleString('pt-BR')}</td>
+    <td class="r">${r.coment.toLocaleString('pt-BR')}</td>
+    <td class="r">${r.shares.toLocaleString('pt-BR')}</td>
+    <td class="r num">${r.eng}%</td>
+    <td class="r num" style="color:var(--green-d)">${r.shr}%</td>
+    <td><a class="lk" href="${r.link}" target="_blank">abrir ↗</a></td></tr>`).join('');
+  cnt.textContent=rs.length+' de '+D.rows.length+' vídeos';
+}
+
+// ---------- Render mestre ----------
+function render(){
+  const rs=D.rows.filter(inPeriod);
+  drawKpis(rs);drawCharts(rs);drawTop5(rs);drawTable();
+  const label=state.mes?ymLbl[state.mes]:(state.from||state.to)?`${state.from||'início'} a ${state.to||'fim'}`:'todo o período';
+  grec.textContent=rs.length+' vídeos · '+label;
+}
+// ---------- Aba Seguidores (janela própria, estática) ----------
+(function drawFollow(){
+  const F=D.follow;if(!F)return;
+  s_atual.textContent=F.atual.toLocaleString('pt-BR');
+  s_ganho.textContent='+'+F.ganho.toLocaleString('pt-BR');
+  s_dias.textContent='em '+F.dias+' dias';
+  s_media.textContent='+'+F.media.toLocaleString('pt-BR');
+  s_best.textContent='+'+F.best.gain.toLocaleString('pt-BR');
+  s_bestd.textContent='em '+F.best.lbl;
+  const H=F.hist;
+  new Chart(cFoll,{data:{labels:H.map(h=>h.lbl),datasets:[
+    {type:'bar',label:'Ganho no dia',data:H.map(h=>h.gain),yAxisID:'y',
+     backgroundColor:H.map(h=>h.vids.length?GD:'#bfeee3'),borderRadius:5,order:2},
+    {type:'line',label:'Total',data:H.map(h=>h.total),yAxisID:'y2',borderColor:INK,
+     backgroundColor:INK,pointRadius:0,borderWidth:2,tension:.3,order:1}]},
+   options:{plugins:{legend:{display:false},tooltip:{callbacks:{
+     afterBody:c=>H[c[0].dataIndex].vids.map(x=>'• '+x.titulo+' ('+fmt(x.views)+')')}}},
+   scales:{y:{position:'left',grid:{color:'#eef1f4'},title:{display:true,text:'ganho/dia'}},
+     y2:{position:'right',grid:{display:false},ticks:{callback:v=>fmt(v)},title:{display:true,text:'total'}},
+     x:{grid:{display:false}}}}});
+  // atribuicao
+  const att=H.filter(h=>h.vids.length).sort((a,b)=>b.gain-a.gain);
+  attrBody.innerHTML=att.map(h=>`<tr>
+    <td class="num">${h.lbl}</td>
+    <td class="r num" style="color:${h.gain>=F.media*2?'var(--green-d)':'#374151'}">+${h.gain.toLocaleString('pt-BR')}</td>
+    <td>${h.vids.map(v=>`<span class="pill ${PILL[v.tema]}" style="margin-right:4px">${v.titulo}</span>`).join('')}</td>
+    <td class="r num">${fmt(h.vids.reduce((s,v)=>s+v.views,0))}</td></tr>`).join('');
+  // genero
+  const gmax=Math.max(...F.gender.map(g=>g.v));
+  gGender.innerHTML=F.gender.filter(g=>g.v>0).map(g=>`<div class="tb-row" style="grid-template-columns:90px 1fr 46px">
+    <div class="tb-name">${g.k==='Female'?'Feminino':g.k==='Male'?'Masculino':g.k}</div>
+    <div class="tb-track"><div class="tb-fill" style="width:${g.v/gmax*100}%"></div></div>
+    <div class="tb-val">${Math.round(g.v*100)}%</div></div>`).join('');
+  // territorios (top 6 + agrega resto ja vem como Others)
+  const T=F.terr.filter(t=>t.k!=='Others').slice(0,6);const tmax=Math.max(...T.map(t=>t.v));
+  gTerr.innerHTML=T.map(t=>`<div class="tb-row" style="grid-template-columns:60px 1fr 46px">
+    <div class="tb-name">${t.k}</div>
+    <div class="tb-track"><div class="tb-fill" style="width:${Math.max(4,t.v/tmax*100)}%"></div></div>
+    <div class="tb-val">${(t.v*100).toFixed(1)}%</div></div>`).join('');
+  // horas
+  new Chart(cHours,{type:'bar',data:{labels:F.hours.map(h=>h.h+'h'),
+    datasets:[{data:F.hours.map(h=>h.v),backgroundColor:F.hours.map(h=>F.peak.includes(h.h)?GD:'#cdeee6'),borderRadius:3}]},
+    options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.raw)+' ativos'}}},
+    scales:{y:{ticks:{callback:v=>fmt(v)},grid:{color:'#eef1f4'}},x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:8}}}}});
+  peakTxt.innerHTML='Pico entre <b>'+F.peak.slice().sort((a,b)=>a-b).map(h=>h+'h').join(', ')+'</b>. É a janela pra publicar e turbinar os primeiros minutos de alcance.';
+})();
+
+render();
+</script></body></html>
